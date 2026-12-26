@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your Cambridge-based Northeast Ikon snow and weather dashboard.">
+<title>SnowLine</title>
+<link rel="stylesheet" href="style.css">
+<script src="reports.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#mountains" aria-label="SnowLine mountains"><span class="mark">❄</span><span>SnowLine<span class="brand-small">NORTHEAST IKON</span></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <button data-tab="mountains" class="nav-item active"><span class="nav-icon">▲</span> Mountains</button>
+    <button data-tab="weekend" class="nav-item"><span class="nav-icon">❄</span> Weekend planner</button>
+    <button data-tab="pass" class="nav-item"><span class="nav-icon">▣</span> My pass</button>
+  </nav>
+  <div class="sidebottom"><div class="nav-label">YOUR BASE</div><div class="base-location"><span class="pin">●</span><div>Cambridge, MA<small>Estimated drive times</small></div></div><div class="season">WINTER 2026 / 27</div></div>
+</aside>
+<main>
+  <header class="topbar"><div class="breadcrumb">Northeast <span>/</span> <b id="crumb">Mountains</b></div><div class="top-actions"><label class="pass-select"><span>Pass</span><select id="passSelect"><option value="base">Ikon Base</option><option value="full">Ikon Pass</option></select></label><button class="button outline refresh" id="refresh">↻ <span>Refresh weather</span></button></div></header>
+  <div class="content">
+    <section id="mountains" class="view">
+      <div class="pagehead"><div><div class="eyebrow">RESORT DIRECTORY</div><h1>Explore mountains</h1><p>Compare dated mountain reports, modeled weather, and pass-day allowances.</p></div><div class="date-display"><label for="date">FORECAST DATE</label><input class="date-input" id="date" type="date" min="2026-11-01" max="2027-06-30"><span class="status" id="weatherStatus" role="status">Connecting to forecast…</span></div></div>
+      <div id="mountainTable"></div>
+    </section>
+    <section id="weekend" class="view" hidden>
+      <div class="pagehead"><div><div class="eyebrow">WEEKEND WEATHER</div><h1>Weekend planner</h1><p id="weekendDates">Saturday and Sunday · Northeast Ikon resorts</p></div><span class="status" id="weekendWeatherStatus" role="status">Connecting to forecast…</span></div>
+      <div class="weekend-days" id="weekendSummary"></div>
+      <article class="panel table-panel weekend-panel">
+        <div class="weekend-table-head"><h2>Compare weekend conditions</h2><p>Forecasts by ski day, alongside dated mountain reports.</p></div>
+        <div class="filters weekend-filters">
+          <label><span>Region</span><select id="weekendRegion"><option value="all">All regions</option><option value="New England">New England</option><option value="Pennsylvania">Pennsylvania</option><option value="Canada">Canada</option></select></label>
+          <label><span>Drive from Cambridge</span><select id="weekendDrive"><option value="all">Any drive</option><option value="180">Up to 3 hours</option><option value="240">Up to 4 hours</option><option value="300">Up to 5 hours</option></select></label>
+          <label><span>Conditions</span><select id="weekendConditions"><option value="all">All forecasts</option><option value="snow">Fresh snow potential</option><option value="favorable">Favorable weather</option></select></label>
+          <label><span>Sort by</span><select id="weekendSort"><option value="snow">Weekend snowfall</option><option value="saturday">Saturday snowfall</option><option value="sunday">Sunday snowfall</option><option value="base">Reported base depth</option><option value="drive">Drive time</option></select></label>
+        </div>
+        <div id="weekendTable"></div>
+      </article>
+      <details class="methodology weekend-method"><summary>How weather labels work</summary><p>Fresh snow potential: at least 0.5″ of forecast snow, less than 0.1″ of rain, a high of 35°F or colder and gusts below 40 mph. Cold / dry: the same temperature, rain and gust limits, with less than 0.5″ snow. Rain, strong gusts and above-freezing temperatures are flagged separately. These are simple weather indicators, not a quality or safety rating.</p><p>Weather comes from Open-Meteo daily forecasts at estimated ski-area elevations. Daily snowfall includes snow that may fall after lifts close; Friday snow is shown separately. Summit wind, surface ice, grooming and lift operations may differ from the forecast. Reported base depths are dated snapshots, not automatically refreshed; verify official reports before traveling. Weather labels do not guarantee a resort will open.</p></details>
+    </section>
+    <section id="pass" class="view" hidden>
+      <div class="pagehead"><div><div class="eyebrow">2026–27 SEASON</div><h1>My pass</h1><p>Track your own ski days and remaining seasonal allowance.</p></div></div>
+      <div class="split"><article class="panel"><h2>Day allowance tracker</h2><p class="muted">Manually enter days used this season. Killington and Pico share one allowance.</p><div id="ledger"></div></article><article class="panel"><h2>Pass information</h2><div class="info-box"><strong>Reservations</strong><p>Loon requires lift reservations for the 2026–27 season, even with a valid pass.</p><a class="button outline" href="https://www.ikonpass.com/en/how-to-use-your-ikon-pass/" target="_blank" rel="noopener">Reservation details</a></div><div class="info-box"><strong>Pass rules</strong><p>Check your Ikon account for access and reservation details.</p><a href="https://www.ikonpass.com/benefits" target="_blank" rel="noopener">Official pass comparison</a></div></article></div>
+    </section>
+    <footer><span>SnowLine is an independent planning dashboard, not affiliated with Ikon Pass.</span><div><a href="https://www.ikonpass.com/benefits" target="_blank" rel="noopener">Pass rules</a></div></footer>
+  </div>
+</main>
+<dialog id="details"><div class="dialog-inner" id="detailsBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
